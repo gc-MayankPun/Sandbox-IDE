@@ -1,15 +1,14 @@
-FROM node:20-alpine
+FROM node:20-bookworm-slim
 
 WORKDIR /agent
 
 COPY package*.json ./
 
-# linux-headers needed for node-pty-prebuilt-multiarch native build
-RUN apk add --no-cache \
+RUN apt-get update && apt-get install -y --no-install-recommends \
     python3 \
     make \
     g++ \
-    linux-headers
+    && rm -rf /var/lib/apt/lists/*
 
 RUN npm install
 

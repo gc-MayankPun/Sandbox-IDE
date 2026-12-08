@@ -4,12 +4,16 @@ kind: Config
 metadata:
   name: capstone
 
+
 build:
+  local:
+    push: true
+
   artifacts:
   - image: sandbox
     context: sandbox
     docker:
-      dockerfile: dockerfile  
+      dockerfile: dockerfile
     sync:
       manual:
         - src: 'src/**/*.js'
@@ -24,12 +28,10 @@ build:
     docker:
       dockerfile: dockerfile
 
-# NOTE: build context is repo root so dockerfile can COPY ../template
   - image: sandbox-sync
     context: .
     docker:
       dockerfile: sandbox-agents/sync-agent/dockerfile
-
 
   - image: template
     context: template/
@@ -40,5 +42,5 @@ manifests:
   rawYaml:
     - k8s/sandbox-deployment.yml
     - k8s/sandbox-service.yml
-    - k8s/ingress.yml 
+    - k8s/ingress.yml
     - k8s/rbac.yaml
